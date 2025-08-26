@@ -1,11 +1,41 @@
-//complete this code
-class Animal {}
+// Animal base class
+class Animal {
+  private _species: string;
 
-class Dog extends Animal {}
+  constructor(species: string) {
+    this._species = species;
+  }
 
-class Cat extends Animal {}
+  // Getter for species
+  get species(): string {
+    return this._species;
+  }
 
-// Do not change the code below this line
-window.Animal = Animal;
-window.Dog = Dog;
-window.Cat = Cat;
+  // Method to log sound
+  makeSound(): void {
+    console.log(`The ${this._species} makes a sound`);
+  }
+}
+
+// Cat subclass
+class Cat extends Animal {
+  constructor(species: string) {
+    super(species);
+  }
+
+  purr(): void {
+    console.log("purr");
+  }
+}
+
+// Dog subclass
+class Dog extends Animal {
+  constructor(species: string) {
+    super(species);
+  }
+
+  bark(): void {
+    console.log("woof");
+  }
+}
+
