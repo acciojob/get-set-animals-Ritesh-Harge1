@@ -1,41 +1,50 @@
-// Animal base class
-class Animal {
-  private _species: string;
+// script.js
 
-  constructor(species: string) {
+class Animal {
+  constructor(species) {
     this._species = species;
   }
 
-  // Getter for species
-  get species(): string {
+  // getter for species
+  get species() {
     return this._species;
   }
 
-  // Method to log sound
-  makeSound(): void {
+  // logs: The <species> makes a sound
+  makeSound() {
     console.log(`The ${this._species} makes a sound`);
   }
 }
 
-// Cat subclass
 class Cat extends Animal {
-  constructor(species: string) {
+  constructor(species) {
     super(species);
   }
 
-  purr(): void {
+  purr() {
     console.log("purr");
   }
 }
 
-// Dog subclass
 class Dog extends Animal {
-  constructor(species: string) {
+  constructor(species) {
     super(species);
   }
 
-  bark(): void {
+  bark() {
     console.log("woof");
   }
+}
+
+// Export for Node/CommonJS tests
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { Animal, Cat, Dog };
+}
+
+// Attach to window/global for browser-based tests (if present)
+if (typeof window !== "undefined") {
+  window.Animal = Animal;
+  window.Cat = Cat;
+  window.Dog = Dog;
 }
 
